@@ -1,0 +1,284 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Hiragino Sans', 'Yu Gothic', sans-serif;
+  background: #fdf3e3;
+  color: #3a2c1a;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* --- ステージ選択画面 --- */
+.stage-select h1 {
+  text-align: center;
+}
+
+.offline-banner {
+  background: #ffe6a7;
+  border: 1px solid #e0b968;
+  border-radius: 8px;
+  padding: 8px 12px;
+  text-align: center;
+  font-size: 0.9em;
+}
+
+.stage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.stage-card {
+  position: relative;
+  padding: 16px;
+  border-radius: 12px;
+  border: 2px solid #e0864f;
+  background: #ffb15c;
+  cursor: pointer;
+  text-align: left;
+  font-size: 1em;
+}
+
+.stage-card:disabled,
+.stage-locked {
+  background: #cfc7b8;
+  border-color: #a89f8f;
+  cursor: not-allowed;
+  color: #6b6455;
+}
+
+.stage-number {
+  font-weight: bold;
+  font-size: 0.85em;
+}
+
+.stage-name {
+  font-size: 1.2em;
+}
+
+.stage-lock-icon {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  font-size: 1.4em;
+}
+
+/* --- ゲーム画面 --- */
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.timer {
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #fff2d6;
+}
+
+.timer-urgent {
+  background: #ffb1b1;
+  color: #7a1414;
+}
+
+.score-display {
+  font-weight: bold;
+}
+
+.customer-queue {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 12px 0;
+  min-height: 160px;
+}
+
+.queue-empty {
+  color: #8a7d64;
+  align-self: center;
+}
+
+.customer-card {
+  min-width: 150px;
+  border: 2px solid #d98c3d;
+  border-radius: 10px;
+  padding: 10px;
+  background: #fffaf0;
+  position: relative;
+}
+
+.customer-first {
+  border-color: #2f9e44;
+  box-shadow: 0 0 0 2px #2f9e4455;
+}
+
+.customer-urgent {
+  border-color: #d61f1f;
+}
+
+.customer-badge {
+  position: absolute;
+  top: -10px;
+  left: 8px;
+  background: #2f9e44;
+  color: white;
+  font-size: 0.7em;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.customer-dish {
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.customer-ingredients {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px 0;
+  font-size: 0.85em;
+  color: #5b4a30;
+}
+
+.customer-patience-bar-outer {
+  height: 6px;
+  background: #e8ddc7;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.customer-patience-bar-inner {
+  height: 100%;
+  background: #ff8c3a;
+  transition: width 0.2s linear;
+}
+
+.serve-button {
+  width: 100%;
+  padding: 6px;
+  border: none;
+  border-radius: 6px;
+  background: #2f9e44;
+  color: white;
+  cursor: pointer;
+}
+
+.serve-button:hover {
+  background: #257a35;
+}
+
+.basket {
+  margin: 16px 0;
+  padding: 10px;
+  border: 2px dashed #b89968;
+  border-radius: 10px;
+  min-height: 60px;
+}
+
+.basket-empty {
+  color: #8a7d64;
+  margin: 0;
+}
+
+.basket-items {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 6px 0 0 0;
+}
+
+.basket-item {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #c99a4f;
+  background: #fff2d6;
+  cursor: pointer;
+}
+
+.ingredient-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.ingredient-button {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: none;
+  background: #4f8fd9;
+  color: white;
+  cursor: pointer;
+  font-size: 0.95em;
+}
+
+.ingredient-button:hover {
+  background: #366db6;
+}
+
+/* --- 結果画面 --- */
+.result-screen {
+  text-align: center;
+}
+
+.result-stars {
+  font-size: 2.5em;
+  margin: 12px 0;
+}
+
+.star {
+  color: #d8d0bd;
+}
+
+.star-filled {
+  color: #ffb100;
+}
+
+.result-stats p {
+  margin: 4px 0;
+}
+
+.new-record {
+  color: #d61f1f;
+  font-weight: bold;
+}
+
+.unlock-message {
+  color: #2f9e44;
+  font-weight: bold;
+}
+
+.result-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.result-buttons button {
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: #ff8c3a;
+  color: white;
+  cursor: pointer;
+  font-size: 1em;
+}
+
+.loading {
+  text-align: center;
+}

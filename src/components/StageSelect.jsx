@@ -14,7 +14,7 @@ export default function StageSelect({
 
   return (
     <main
-    className="
+      className="
         min-h-screen
         w-screen
         bg-gradient-to-b
@@ -26,7 +26,7 @@ export default function StageSelect({
         justify-center
         p-10
     "
->
+    >
       <h1 className="text-5xl font-extrabold text-white drop-shadow-lg mb-6">
         ORDER UP!
       </h1>
@@ -41,49 +41,50 @@ export default function StageSelect({
         STAGE SELECT
       </h2>
 
-      <div className="relative flex items-center">
+      {levels.length > 0 && (
+        <div className="relative w-full max-w-6xl mt-10">
 
-        {/* 一本道 */}
-        <div className="absolute left-16 right-16 h-3 rounded-full bg-yellow-700"></div>
+          {/* 一本道 */}
+          <div className="absolute top-14 left-16 right-16 h-4 rounded-full bg-yellow-700"></div>
 
-        {levels.map((level, index) => {
-          const unlocked = unlockedLevels.has(level.levelNumber);
+          <div className="relative grid grid-cols-3 w-full">
+            {levels.map((level, index) => {
+              const unlocked = unlockedLevels.has(level.levelNumber);
 
-          return (
-            <button
-              key={level.levelNumber}
-              disabled={!unlocked}
-              onClick={() => onSelect(level.levelNumber)}
-              className="relative z-10 mx-10 group disabled:cursor-not-allowed"
-            >
-              <div
-                className={`
-                  w-28 h-28 rounded-full
-                  bg-gradient-to-br ${
-                    colors[index % colors.length]
-                  }
-                  flex items-center justify-center
-                  text-white text-3xl font-bold
-                  shadow-xl
-                  transition-all duration-300
+              return (
+                <button
+                  key={level.levelNumber}
+                  disabled={!unlocked}
+                  onClick={() => onSelect(level.levelNumber)}
+                  className="relative z-10 flex flex-col items-center group disabled:cursor-not-allowed"
+                >
+                  <div
+                    className={`
+                w-28 h-28 rounded-full
+                bg-gradient-to-br ${colors[index % colors.length]}
+                flex items-center justify-center
+                text-white text-3xl font-bold
+                shadow-xl
+                transition-all duration-300
+                ${unlocked
+                        ? "group-hover:scale-110 group-hover:-translate-y-2"
+                        : "grayscale opacity-50"
+                      }
+              `}
+                  >
+                    {unlocked ? level.levelNumber : "🔒"}
+                  </div>
 
-                  ${
-                    unlocked
-                      ? "group-hover:scale-110 group-hover:-translate-y-2"
-                      : "grayscale opacity-50"
-                  }
-                `}
-              >
-                {unlocked ? level.levelNumber : "🔒"}
-              </div>
+                  <p className="mt-4 text-center text-xl font-bold text-gray-800">
+                    {level.name}
+                  </p>
+                </button>
+              );
+            })}
+          </div>
 
-              <p className="mt-4 text-center text-xl font-bold text-gray-800">
-                {level.name}
-              </p>
-            </button>
-          );
-        })}
-      </div>
+        </div>
+      )}
 
       <p className="mt-14 text-gray-700 text-lg">
         ステージを選択してください

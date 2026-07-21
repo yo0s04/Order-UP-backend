@@ -1,5 +1,9 @@
 package com.example.demo.config;
 
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
 /**
  * CorsConfig
  * ----------
@@ -42,6 +46,17 @@ package com.example.demo.config;
  *   まだ中身が実装されていない空クラス。このままだとCORS設定が一切効いておらず、
  *   フロントから直接APIを叩くとブラウザ側でブロックされる可能性が高い。
  */
-public class CorsConfig {
+@Configuration
+public class CorsConfig implements WebMvcConfigurer{
+	@Override
+    public void addCorsMappings(CorsRegistry registry) {
+        registry.addMapping("/api/**")
+                .allowedOrigins("http://localhost:5173") // Viteのデフォルトポート
+                .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
+                .allowedHeaders("*")
+                .allowCredentials(true);
+    }
+	
+	
 
 }

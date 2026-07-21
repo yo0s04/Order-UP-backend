@@ -1,37 +1,43 @@
 package com.example.demo.dto.response;
 
-/**
- * LevelDto
- * ----------
- * 「レベル(ゲームのステージ)」情報をクライアントに返すためのレスポンス用DTO。
- * MenuItemDto という関連クラスがあることから、恐らく「レベルごとに提供される
- * 注文メニューの構成が変わる」ような料理・注文系のゲーム(例: 忙しい厨房で
- * 注文をさばくタイプのゲーム)を想定していると推測される。
- *
- * ■ 典型的な実装イメージ
- *
- *   import java.util.List;
- *
- *   public class LevelDto {
- *
- *       private Long id;                 // レベルのID
- *       private String name;             // レベル名 (例: "ステージ1: 朝の忙しい時間帯")
- *       private int difficulty;          // 難易度
- *       private int timeLimitSeconds;    // 制限時間
- *       private List<MenuItemDto> menuItems; // このレベルで登場するメニュー一覧
- *
- *       // getter / setter
- *   }
- *
- * ■ ポイント
- *   - Entity(DBの中身)をそのまま返すのではなく、フロントが必要とする形に
- *     加工してから返すのがDTOの役割。ScoreRecordMapper のようなクラスで
- *     Entity → DTO の変換を行うのが一般的。
- *   - フロント側(React等)はこのJSON構造をそのままstateに保持して画面を作る想定。
- *
- * ■ 現状
- *   まだフィールドが定義されていない空クラス。
- */
+import java.util.List;
+
 public class LevelDto {
 
+    private int levelNumber;
+    private String name;
+    private int timeLimitSeconds;
+    private int maxConcurrentCustomers;
+    private int customerPatienceSeconds;
+    private long unlockScore;
+    private List<String> ingredients;
+    private List<Integer> starThresholds;
+    private List<MenuItemDto> menu;
+
+    public int getLevelNumber() { return levelNumber; }
+    public void setLevelNumber(int levelNumber) { this.levelNumber = levelNumber; }
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public int getTimeLimitSeconds() { return timeLimitSeconds; }
+    public void setTimeLimitSeconds(int timeLimitSeconds) { this.timeLimitSeconds = timeLimitSeconds; }
+
+    public int getMaxConcurrentCustomers() { return maxConcurrentCustomers; }
+    public void setMaxConcurrentCustomers(int maxConcurrentCustomers) { this.maxConcurrentCustomers = maxConcurrentCustomers; }
+
+    public int getCustomerPatienceSeconds() { return customerPatienceSeconds; }
+    public void setCustomerPatienceSeconds(int customerPatienceSeconds) { this.customerPatienceSeconds = customerPatienceSeconds; }
+
+    public long getUnlockScore() { return unlockScore; }
+    public void setUnlockScore(long unlockScore) { this.unlockScore = unlockScore; }
+
+    public List<String> getIngredients() { return ingredients; }
+    public void setIngredients(List<String> ingredients) { this.ingredients = ingredients; }
+
+    public List<Integer> getStarThresholds() { return starThresholds; }
+    public void setStarThresholds(List<Integer> starThresholds) { this.starThresholds = starThresholds; }
+
+    public List<MenuItemDto> getMenu() { return menu; }
+    public void setMenu(List<MenuItemDto> menu) { this.menu = menu; }
 }

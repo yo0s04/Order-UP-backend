@@ -13,8 +13,20 @@ export default function StageSelect({
   ];
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-sky-300 to-green-200 flex flex-col items-center justify-center p-10">
-
+    <main
+    className="
+        min-h-screen
+        w-screen
+        bg-gradient-to-b
+        from-sky-300
+        to-green-200
+        flex
+        flex-col
+        items-center
+        justify-center
+        p-10
+    "
+>
       <h1 className="text-5xl font-extrabold text-white drop-shadow-lg mb-6">
         ORDER UP!
       </h1>

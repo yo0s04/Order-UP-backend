@@ -100,7 +100,8 @@ body {
   display: flex;
   gap: 10px;
   overflow-x: auto;
-  padding: 12px 0;
+  padding: 12px 0 0 0; /* ★下の余白(padding-bottom)を 0 にしてかごに近づける */
+  margin-bottom: -6px; /* ★マイナスマージンでかごの点線枠にギリギリまで接近させる */
   min-height: 160px;
 }
 
@@ -180,8 +181,8 @@ body {
 }
 
 .basket {
-  margin: 16px 0;
-  padding: 10px;
+  margin: 16px 0 0 0; 
+  padding: 10px 10px 0 10px; /* ★下側の内側余白(padding-bottom)を 0 に変更 */
   border: 2px dashed #b89968;
   border-radius: 10px;
   min-height: 60px;
@@ -281,4 +282,35 @@ body {
 
 .loading {
   text-align: center;
+}
+
+/* --- ここから追加：画像に関する設定 --- */
+.stage-banner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 12px auto; /* 上のマージンを 0 に保持 */
+  padding: 0;               /* ★パディングも念のため 0 */
+  width: 100%;
+}
+
+.stage-banner img {
+  max-width: 120px;
+  height: auto;
+  object-fit: contain;
+  display: block;           /* ★画像下部の不要な数ピクセルの隙間（文字ベースライン）を消去 */
+}
+
+.customer-avatar {
+  margin-top: 4px;      /* 注文枠からの距離 */
+  margin-bottom: 0;     /* 下の余白をゼロに */
+  text-align: center;
+}
+
+.customer-avatar img {
+  width: 72px;          /* ★48px → 72px に大きく拡大！ */
+  height: 72px;
+  object-fit: contain;
+  display: block;       /* 余計な下隙間をカット */
+  margin: 0 auto;
 }

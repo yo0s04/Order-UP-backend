@@ -25,13 +25,15 @@ public class Level {
     private Long id;
 
     @Column(unique = true, nullable = false)
-    private int levelNumber; // フロントが識別に使う番号 (1, 2, 3...)
+    private int levelNumber;
 
     private String name;
     private int timeLimitSeconds;
     private int maxConcurrentCustomers;
     private int customerPatienceSeconds;
-    private long unlockScore; // 次ステージ解放に必要なスコア
+    private long unlockScore;
+    private int minSpawnIntervalMs;
+    private int maxSpawnIntervalMs;
 
     @ElementCollection
     @CollectionTable(name = "level_ingredients", joinColumns = @JoinColumn(name = "level_id"))
@@ -52,13 +54,16 @@ public class Level {
     }
 
     public Level(int levelNumber, String name, int timeLimitSeconds, int maxConcurrentCustomers,
-                 int customerPatienceSeconds, long unlockScore) {
+                 int customerPatienceSeconds, long unlockScore,
+                 int minSpawnIntervalMs, int maxSpawnIntervalMs) {
         this.levelNumber = levelNumber;
         this.name = name;
         this.timeLimitSeconds = timeLimitSeconds;
         this.maxConcurrentCustomers = maxConcurrentCustomers;
         this.customerPatienceSeconds = customerPatienceSeconds;
         this.unlockScore = unlockScore;
+        this.minSpawnIntervalMs = minSpawnIntervalMs;
+        this.maxSpawnIntervalMs = maxSpawnIntervalMs;
     }
 
     public void addMenuItem(MenuItem item) {
@@ -66,7 +71,6 @@ public class Level {
         item.setLevel(this);
     }
 
-    // getter / setter
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
@@ -87,6 +91,12 @@ public class Level {
 
     public long getUnlockScore() { return unlockScore; }
     public void setUnlockScore(long unlockScore) { this.unlockScore = unlockScore; }
+
+    public int getMinSpawnIntervalMs() { return minSpawnIntervalMs; }
+    public void setMinSpawnIntervalMs(int minSpawnIntervalMs) { this.minSpawnIntervalMs = minSpawnIntervalMs; }
+
+    public int getMaxSpawnIntervalMs() { return maxSpawnIntervalMs; }
+    public void setMaxSpawnIntervalMs(int maxSpawnIntervalMs) { this.maxSpawnIntervalMs = maxSpawnIntervalMs; }
 
     public List<String> getIngredients() { return ingredients; }
     public void setIngredients(List<String> ingredients) { this.ingredients = ingredients; }

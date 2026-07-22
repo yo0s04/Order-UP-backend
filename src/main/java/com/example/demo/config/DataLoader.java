@@ -20,35 +20,45 @@ public class DataLoader implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        if (levelRepository.count() > 0) return; // 既にデータがあれば何もしない
+        if (levelRepository.count() > 0) return;
 
-        // --- ステージ1: 朝食タイム ---
-        Level level1 = new Level(1, "朝食タイム", 60, 2, 10, 400);
-        level1.setIngredients(List.of("パン", "たまご", "レタス", "トマト", "チーズ"));
+        // --- ステージ1: 一蘭 ---
+        Level level1 = new Level(1, "一蘭", 60, 2, 10, 400, 3000, 5000);
+        level1.setIngredients(List.of("めん", "スープ", "たまご", "米"));
         level1.setStarThresholds(List.of(300, 600, 900));
-        level1.addMenuItem(new MenuItem("l1_toast", "シンプルトースト", List.of("パン", "チーズ")));
-        level1.addMenuItem(new MenuItem("l1_salad", "モーニングサラダ", List.of("レタス", "トマト")));
-        level1.addMenuItem(new MenuItem("l1_sandwich", "たまごサンド", List.of("パン", "たまご", "レタス")));
+        level1.addMenuItem(new MenuItem("l1_tonkotsu", "とんこつラーメン", List.of("めん", "スープ")));
+        level1.addMenuItem(new MenuItem("l1_tamago", "たまご", List.of("たまご")));
+        level1.addMenuItem(new MenuItem("l1_rice", "白米", List.of("米")));
         levelRepository.save(level1);
 
-        // --- ステージ2: ランチラッシュ ---
-        Level level2 = new Level(2, "ランチラッシュ", 60, 3, 8, 600);
-        level2.setIngredients(List.of("パン", "たまご", "レタス", "トマト", "チーズ", "ベーコン", "たまねぎ"));
+        // --- ステージ2: マック ---
+        Level level2 = new Level(2, "マック", 60, 3, 8, 600, 2000, 4000);
+        level2.setIngredients(List.of("バンズ", "パティ", "チーズ", "レタス", "てりやき", "竜田", "キャベツ", "ポテト", "ナゲット", "コーラ", "メロンソーダ"));
         level2.setStarThresholds(List.of(500, 900, 1300));
-        level2.addMenuItem(new MenuItem("l2_burger", "定番バーガー", List.of("パン", "チーズ", "ベーコン")));
-        level2.addMenuItem(new MenuItem("l2_blt", "BLTサンド", List.of("パン", "ベーコン", "レタス", "トマト")));
-        level2.addMenuItem(new MenuItem("l2_saladbowl", "デラックスサラダ", List.of("レタス", "トマト", "たまねぎ")));
-        level2.addMenuItem(new MenuItem("l2_eggmuffin", "エッグマフィン", List.of("パン", "たまご", "チーズ")));
+        level2.addMenuItem(new MenuItem("l2_cheeseburger", "チーズバーガー", List.of("バンズ", "パティ", "チーズ")));
+        level2.addMenuItem(new MenuItem("l2_teriyaki", "てりやきバーガー", List.of("レタス", "てりやき", "バンズ", "パティ")));
+        level2.addMenuItem(new MenuItem("l2_chicken_tatsuta", "チキン竜田バーガー", List.of("バンズ", "竜田", "キャベツ")));
+        level2.addMenuItem(new MenuItem("l2_potato", "ポテト", List.of("ポテト")));
+        
+        level2.addMenuItem(new MenuItem("l2_cola", "コーラ", List.of("コーラ")));
+        
         levelRepository.save(level2);
 
-        // --- ステージ3: ディナーの修羅場 ---
-        Level level3 = new Level(3, "ディナーの修羅場", 60, 4, 7, Long.MAX_VALUE);
-        level3.setIngredients(List.of("パン", "たまご", "レタス", "トマト", "チーズ", "ベーコン", "たまねぎ", "パティ", "ピクルス"));
+        // --- ステージ3: サイゼリヤ ---
+        Level level3 = new Level(3, "サイゼリヤ", 60, 4, 7, Long.MAX_VALUE, 1500, 3000);
+        level3.setIngredients(List.of("チーズ", "米", "たまご", "エビ", "レタス", "トマト", "チキン", "小麦", "チョコ"));
         level3.setStarThresholds(List.of(700, 1200, 1800));
-        level3.addMenuItem(new MenuItem("l3_deluxeburger", "デラックスバーガー", List.of("パン", "パティ", "チーズ", "ピクルス")));
-        level3.addMenuItem(new MenuItem("l3_clubsandwich", "クラブサンド", List.of("パン", "ベーコン", "たまご", "レタス", "トマト")));
-        level3.addMenuItem(new MenuItem("l3_onionrings", "オニオンスペシャル", List.of("たまねぎ", "チーズ")));
-        level3.addMenuItem(new MenuItem("l3_fulldinner", "シェフのディナープレート", List.of("パティ", "たまねぎ", "トマト", "チーズ")));
+        level3.addMenuItem(new MenuItem("l3_doria", "ドリア", List.of("チーズ", "米")));
+        level3.addMenuItem(new MenuItem("l3_egg_doria", "卵ドリア", List.of("チーズ", "米", "たまご")));
+        level3.addMenuItem(new MenuItem("l3_shrimp_salad", "小エビのサラダ", List.of("エビ", "レタス", "トマト")));
+        level3.addMenuItem(new MenuItem("l3_chicken_salad", "チキンサラダ", List.of("チキン", "レタス", "トマト")));
+        level3.addMenuItem(new MenuItem("l3_spicy_chicken", "辛味チキン", List.of("チキン")));
+        level3.addMenuItem(new MenuItem("l3_margherita", "マルゲリータ", List.of("チーズ", "トマト", "小麦")));
+        level3.addMenuItem(new MenuItem("l3_rice", "ライス", List.of("米")));
+        level3.addMenuItem(new MenuItem("l3_focaccia", "フォッカチオ", List.of("小麦")));
+        level3.addMenuItem(new MenuItem("l3_shrimp_doria", "シュリンプドリア", List.of("チーズ", "米", "エビ")));
+        level3.addMenuItem(new MenuItem("l3_cake", "ケーキ", List.of("小麦", "たまご", "チョコ")));
+        level3.addMenuItem(new MenuItem("l3_tiramisu", "ティラミス", List.of("たまご", "チーズ", "チョコ")));
         levelRepository.save(level3);
     }
 }

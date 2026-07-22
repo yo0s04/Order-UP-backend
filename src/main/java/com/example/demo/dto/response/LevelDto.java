@@ -10,6 +10,8 @@ public class LevelDto {
     private int maxConcurrentCustomers;
     private int customerPatienceSeconds;
     private long unlockScore;
+    private int minSpawnIntervalMs;
+    private int maxSpawnIntervalMs;
     private List<String> ingredients;
     private List<Integer> starThresholds;
     private List<MenuItemDto> menu;
@@ -31,6 +33,12 @@ public class LevelDto {
 
     public long getUnlockScore() { return unlockScore; }
     public void setUnlockScore(long unlockScore) { this.unlockScore = unlockScore; }
+
+    public int getMinSpawnIntervalMs() { return minSpawnIntervalMs; }
+    public void setMinSpawnIntervalMs(int minSpawnIntervalMs) { this.minSpawnIntervalMs = minSpawnIntervalMs; }
+
+    public int getMaxSpawnIntervalMs() { return maxSpawnIntervalMs; }
+    public void setMaxSpawnIntervalMs(int maxSpawnIntervalMs) { this.maxSpawnIntervalMs = maxSpawnIntervalMs; }
 
     public List<String> getIngredients() { return ingredients; }
     public void setIngredients(List<String> ingredients) { this.ingredients = ingredients; }

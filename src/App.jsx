@@ -14,11 +14,9 @@ import StageSelect from './components/StageSelect.jsx'
 import ResultScreen from './components/ResultScreen.jsx'
 
 const TICK_MS = 200
-const SPAWN_INTERVAL_MIN_MS = 3000
-const SPAWN_INTERVAL_MAX_MS = 5000
 
-function randomSpawnDelay() {
-  return SPAWN_INTERVAL_MIN_MS + Math.random() * (SPAWN_INTERVAL_MAX_MS - SPAWN_INTERVAL_MIN_MS)
+function randomSpawnDelay(minMs, maxMs) {
+  return minMs + Math.random() * (maxMs - minMs)
 }
 
 export default function App() {
@@ -66,7 +64,7 @@ export default function App() {
     const t = Date.now()
     startTimeRef.current = t
     lastSpawnRef.current = t
-    nextSpawnDelayRef.current = randomSpawnDelay()
+    nextSpawnDelayRef.current = randomSpawnDelay(level.minSpawnIntervalMs, level.maxSpawnIntervalMs)
     setNow(t)
     setScreen('playing')
   }, [])
@@ -124,7 +122,7 @@ export default function App() {
           return [...prev, newCustomer]
         })
         lastSpawnRef.current = nowTime
-        nextSpawnDelayRef.current = randomSpawnDelay()
+        nextSpawnDelayRef.current = randomSpawnDelay(currentLevel.minSpawnIntervalMs, currentLevel.maxSpawnIntervalMs)
       }
     }, TICK_MS)
 

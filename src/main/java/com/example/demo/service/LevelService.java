@@ -40,6 +40,8 @@ public class LevelService {
         dto.setMaxConcurrentCustomers(level.getMaxConcurrentCustomers());
         dto.setCustomerPatienceSeconds(level.getCustomerPatienceSeconds());
         dto.setUnlockScore(level.getUnlockScore());
+        dto.setMinSpawnIntervalMs(level.getMinSpawnIntervalMs());
+        dto.setMaxSpawnIntervalMs(level.getMaxSpawnIntervalMs());
         dto.setIngredients(level.getIngredients());
         dto.setStarThresholds(level.getStarThresholds());
         dto.setMenu(level.getMenuItems().stream()
